@@ -1,0 +1,11 @@
+# systemctl --user enable --now agent-usage.service
+[Unit]
+Description=Agent usage dashboard
+
+[Service]
+ExecStart=/usr/bin/python3 %h/agent-usage-dashboard/agent_usage.py --port 8801
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
