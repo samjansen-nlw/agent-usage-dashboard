@@ -6,6 +6,8 @@ One page that shows how much of the rate limits of your coding agents you have u
 - **Codex**: 5-hour and weekly limits, read through `codex app-server`
 - **OpenCode**: messages, tokens and cost per model over the last 5 hours, 24 hours and 7 days, from its local SQLite database
 
+![Dashboard with demo data](docs/screenshot.png)
+
 If you run several agents and several accounts, you otherwise find out that you hit a limit when the work stops.
 This tells you earlier. A provider that is not installed is hidden.
 
@@ -18,6 +20,7 @@ git clone https://github.com/samjansen-nlw/agent-usage-dashboard
 cd agent-usage-dashboard
 python3 agent_usage.py            # http://127.0.0.1:8801
 python3 agent_usage.py --json     # print the data once and exit
+python3 agent_usage.py --demo     # made-up data, for trying it out or screenshots
 ```
 
 Options: `--port 8801`, `--bind 127.0.0.1` (comma-separated for more addresses).

@@ -129,7 +129,31 @@ def opencode():
         db.close()
 
 
+DEMO = False
+
+
+def demo():
+    now = time.time()
+    win = lambda pct, h: {"pct": pct, "clock": time.strftime("%a %H:%M", time.localtime(now + h * 3600))}
+    return {"now": now,
+            "claude": {"accounts": [
+                {"number": 1, "email": "alice@example.com", "active": False, "five_hour": win(93, 1.5), "week": win(71, 60), "error": None},
+                {"number": 2, "email": "alice.work@example.com", "active": True, "five_hour": win(34, 3), "week": win(48, 90), "error": None},
+                {"number": 3, "email": "ci-bot@example.com", "active": False, "five_hour": win(8, 4), "week": win(12, 120), "error": None}]},
+            "codex": {"plan": "pro", "reached": None,
+                      "five_hour": {"pct": 22, "resets_ts": now + 2 * 3600, "minutes": 300},
+                      "week": {"pct": 57, "resets_ts": now + 70 * 3600, "minutes": 10080}},
+            "opencode": {
+                "five_hour": [{"provider": "anthropic", "model": "claude-sonnet", "messages": 41, "input": 182000, "output": 21000, "cache": 1900000, "cost": 0.83}],
+                "day": [{"provider": "anthropic", "model": "claude-sonnet", "messages": 188, "input": 910000, "output": 96000, "cache": 8400000, "cost": 3.9},
+                        {"provider": "openai", "model": "gpt-5-codex", "messages": 23, "input": 120000, "output": 18000, "cache": 640000, "cost": 0.61}],
+                "week": [{"provider": "anthropic", "model": "claude-sonnet", "messages": 902, "input": 4800000, "output": 510000, "cache": 41000000, "cost": 19.4},
+                         {"provider": "openai", "model": "gpt-5-codex", "messages": 140, "input": 760000, "output": 99000, "cache": 3900000, "cost": 3.7}]}}
+
+
 def collect():
+    if DEMO:
+        return demo()
     return {"now": time.time(),
             "claude": cached("claude", 20, claude),
             "codex": cached("codex", 120, codex),
@@ -201,8 +225,11 @@ def main():
     ap.add_argument("--bind", default="127.0.0.1",
                     help="comma-separated addresses to listen on (default 127.0.0.1; there is no authentication)")
     ap.add_argument("--port", type=int, default=8801)
+    ap.add_argument("--demo", action="store_true", help="show made-up data (for screenshots)")
     ap.add_argument("--json", action="store_true", help="print the data once as JSON and exit")
     args = ap.parse_args()
+    global DEMO
+    DEMO = args.demo
     if args.json:
         print(json.dumps(collect(), indent=2))
         return
